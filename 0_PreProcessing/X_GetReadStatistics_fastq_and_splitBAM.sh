@@ -144,9 +144,29 @@ for IDhere in "${IDlist[@]}"; do
 
 
     # 2a. Get the number of reads from the fastq.gz files with only the CE reads
-    Reads_all=$(echo $(( $(zcat $trim_all | wc -l) / 4 )))
+    # Reads_all
+    if [ -f "$trim_all" ]; then
+        Reads_all=$(( $(zcat "$trim_all" | wc -l) / 4 ))
+    else
+        Reads_all="NA"
+        echo "WARNING: Missing file $trim_all"
+    fi
 
-    Reads_CE=$(echo $(( $(zcat $trim_CE | wc -l) / 4 )))
+    # Reads_CE
+    if [ -f "$trim_CE" ]; then
+        Reads_CE=$(( $(zcat "$trim_CE" | wc -l) / 4 ))
+    else
+        Reads_CE="NA"
+        echo "WARNING: Missing file $trim_CE"
+    fi
+
+    # Reads_woCE
+    if [ -f "$trim_woCE" ]; then
+        Reads_woCE=$(( $(zcat "$trim_woCE" | wc -l) / 4 ))
+    else
+        Reads_woCE="NA"
+        echo "WARNING: Missing file $trim_woCE"
+    fi
 
     # 2b. ... and for the removed CE files 
     Reads_woCE=$(echo $(( $(zcat $trim_woCE | wc -l) / 4 )))
