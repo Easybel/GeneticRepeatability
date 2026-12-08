@@ -12,7 +12,7 @@
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=8  # Adjust this based on your system's configuration
 #SBATCH --mem-per-cpu=16G  # Adjust this based on your memory requirements
-#SBATCH --array=1-17
+#SBATCH --array=1-93%10
 set -euo pipefail
 
 i=$SLURM_ARRAY_TASK_ID

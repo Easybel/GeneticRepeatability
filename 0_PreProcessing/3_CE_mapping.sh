@@ -12,7 +12,7 @@
 #SBATCH --ntasks-per-node=1
 #SBATCH --cpus-per-task=8  # Adjust this based on your system's configuration
 #SBATCH --mem-per-cpu=16G  # Adjust this based on your memory requirements
-#SBATCH --array=1-47%15   #adjust to amount samples!  
+#SBATCH --array=1-93%10   #adjust to amount samples!  
 set -euo pipefail
 
 i=$SLURM_ARRAY_TASK_ID
@@ -20,7 +20,7 @@ i=$SLURM_ARRAY_TASK_ID
 #Define input and output paths.
 myDataTrim="/zfs/omics/projects/cevolution/1_CnemEvol/2_Trim"
 myIdxPath="/zfs/omics/projects/cevolution/dictionaries/Celegans"
-myBamPath="/scratch/easy"
+myBamPath="/zfs/omics/projects/cevolution/1_CnemEvol/3_CE_mapped/bam"
 
 # Set file names
 ref_index="WBcel235_ref" # Change this to your reference index (already indexed reference genome)
@@ -79,6 +79,3 @@ rm $myBamPath/$IDout".bam" \
      $myBamPath/$IDout"_sort.bam" \
      $myBamPath/$IDout"_sort_woDup.bam"
      
-## copy the created data to the final destination
-cp $myBamPath/$IDout"_sort_woDup_filt"* /zfs/omics/projects/cevolution/1_CnemEvol/3_CE_mapped/bam/new
-cp $myBamPath/$IDout"_cov.txt" /zfs/omics/projects/cevolution/1_CnemEvol/3_CE_mapped/bam/new
